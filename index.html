@@ -327,7 +327,6 @@
         </div>
 
         <div class="pricing-section">
-            <!-- إلكترا -->
             <div class="brand-group">
                 <div class="brand-header electra">⚡ إلكترا</div>
                 <div class="price-item">
@@ -339,7 +338,6 @@
                 </div>
             </div>
 
-            <!-- تورنادو -->
             <div class="brand-group">
                 <div class="brand-header tornado">🌪️ تورنادو</div>
                 <div class="price-item">
@@ -349,9 +347,50 @@
                     </div>
                     <div class="price">1350 ₪</div>
                 </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>ايسكا إنفيرتر - 1.5 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">2300 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>ايسكا إنفيرتر - 2 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">3000 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>ايسكا إنفيرتر - 2.5 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">4000 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>تورنادو توب جي - 1 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">1500 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>تورنادو توب جي - 1.5 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">2500 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>تورنادو توب جي - 2 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">3200 ₪</div>
+                </div>
             </div>
 
-            <!-- LG -->
             <div class="brand-group">
                 <div class="brand-header lg">🏆 LG</div>
                 <div class="price-item">
@@ -363,7 +402,6 @@
                 </div>
             </div>
 
-            <!-- فاملي -->
             <div class="brand-group">
                 <div class="brand-header family">👨‍👩‍👧‍👦 فاملي</div>
                 <div class="price-item">
@@ -396,7 +434,6 @@
                 </div>
             </div>
 
-            <!-- هايسنس -->
             <div class="brand-group">
                 <div class="brand-header hisense">⭐ هايسنس</div>
                 <div class="price-item">
@@ -422,7 +459,6 @@
                 </div>
             </div>
 
-            <!-- تاديران -->
             <div class="brand-group">
                 <div class="brand-header tadiran">💎 تاديران</div>
                 <div class="price-item">
@@ -555,8 +591,10 @@
         document.addEventListener('scroll', function() {
             const scrolled = window.pageYOffset;
             const parallax = document.querySelector('.hero');
-            const speed = scrolled * 0.5;
-            parallax.style.transform = `translateY(${speed}px)`;
+            if (parallax) {
+                const speed = scrolled * 0.4;
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
         });
 
         // إضافة تأثير الظهور التدريجي عند التمرير
@@ -565,20 +603,21 @@
             rootMargin: '0px 0px -50px 0px'
         };
 
-        const observer = new IntersectionObserver(function(entries) {
+        const observer = new IntersectionObserver(function(entries, observer) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.style.opacity = '1';
                     entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
                 }
             });
         }, observerOptions);
 
-        document.querySelectorAll('.brand-group').forEach(group => {
-            group.style.opacity = '0';
-            group.style.transform = 'translateY(50px)';
-            group.style.transition = 'all 0.8s ease-out';
-            observer.observe(group);
+        document.querySelectorAll('.brand-group, .features, .contact').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.8s ease-out';
+            observer.observe(el);
         });
     </script>
 </body>
