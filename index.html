@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الديراوي للتكييف - أسعار مميزة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: inline-block;
+            transform: perspective(1000px) rotateX(10deg);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: perspective(1000px) rotateX(0deg) scale(1.05);
+        }
+
+        .logo h1 {
+            color: #333;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .phone {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .phone:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            animation: pulse 2s infinite;
+        }
+
+        .hero h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            color: white;
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .pricing-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .brand-group {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .brand-group:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .brand-header {
+            padding: 25px;
+            color: white;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1));
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .brand-group:hover .brand-header::before {
+            transform: translateX(100%);
+        }
+
+        .electra { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .tornado { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .lg { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .family { background: linear-gradient(135deg, #27ae60, #229954); }
+        .hisense { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .tadiran { background: linear-gradient(135deg, #34495e, #2c3e50); }
+
+        .price-item {
+            padding: 20px 25px;
+            border-bottom: 1px solid #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-item:hover {
+            background: linear-gradient(90deg, #f8f9fa, #e9ecef);
+            padding-right: 35px;
+        }
+
+        .item-info h4 {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .item-info p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+        }
+
+        .features {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .features h3 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: scale(1.05);
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .contact h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .floating-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+
+        .floating-icon:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @media (max-width: 768px) {
+            .logo h1 { font-size: 2rem; }
+            .hero h2 { font-size: 1.8rem; }
+            .pricing-section { grid-template-columns: 1fr; }
+            .contact-info { flex-direction: column; }
+            .phone { margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <h1>🌟 الديراوي للتكييف 🌟</h1>
+                <p>خبرة في التبريد والتكييف منذ سنوات</p>
+                <a href="tel:0598123913" class="phone">📞 0598-123-913</a>
+                <a href="tel:0568981104" class="phone">📞 0568-981-104</a>
+            </div>
+        </div>
+
+        <div class="hero">
+            <h2>🔥 عروض الموسم الجديد 🔥</h2>
+            <p>أسعار مميزة تبدأ من 999 شيقل - جودة عالية وضمان شامل</p>
+        </div>
+
+        <div class="pricing-section">
+            <!-- إلكترا -->
+            <div class="brand-group">
+                <div class="brand-header electra">⚡ إلكترا</div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>إنفيرتر - 1 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">1350 ₪</div>
+                </div>
+            </div>
+
+            <!-- تورنادو -->
+            <div class="brand-group">
+                <div class="brand-header tornado">🌪️ تورنادو</div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>ايسكا إنفيرتر - 1 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">1350 ₪</div>
+                </div>
+            </div>
+
+            <!-- LG -->
+            <div class="brand-group">
+                <div class="brand-header lg">🏆 LG</div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>إنفيرتر - طن إلا ربع</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">1300 ₪</div>
+                </div>
+            </div>
+
+            <!-- فاملي -->
+            <div class="brand-group">
+                <div class="brand-header family">👨‍👩‍👧‍👦 فاملي</div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>إنفيرتر - طن إلا ربع</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">1300 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>إنفيرتر - 1 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">1350 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>إنفيرتر - 1.5 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">2400 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>إنفيرتر - 2 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">3000 ₪</div>
+                </div>
+            </div>
+
+            <!-- هايسنس -->
+            <div class="brand-group">
+                <div class="brand-header hisense">⭐ هايسنس</div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>إنفيرتر - 1 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">1350 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>إنفيرتر - 1.5 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">2300 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>إنفيرتر - 2 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">2900 ₪</div>
+                </div>
+            </div>
+
+            <!-- تاديران -->
+            <div class="brand-group">
+                <div class="brand-header tadiran">💎 تاديران</div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>امكور إنفيرتر - 1 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">1500 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>سولو إنفيرتر - 1 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">1750 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>سولو إنفيرتر - 1.5 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">3000 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>سولو إنفيرتر - 2 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">3900 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>سولو إنفيرتر - 2.5 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">5000 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>الفا برو إنفيرتر - 1 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">2200 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>الفا برو إنفيرتر - 1.5 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">3500 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>الفا برو إنفيرتر - 2 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">4600 ₪</div>
+                </div>
+                <div class="price-item">
+                    <div class="item-info">
+                        <h4>الفا برو إنفيرتر - 2.5 طن</h4>
+                        <p>شامل التركيب والضمان</p>
+                    </div>
+                    <div class="price">5700 ₪</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h3>🎯 مميزاتنا الحصرية</h3>
+            <div class="features-grid">
+                <div class="feature">
+                    <h4>✅ كفالة شاملة</h4>
+                    <p>3 سنوات كاملة داخلي وخارجي</p>
+                </div>
+                <div class="feature">
+                    <h4>🔧 تركيب مجاني</h4>
+                    <p>شامل 3 متر نحاس مجاناً</p>
+                </div>
+                <div class="feature">
+                    <h4>💳 دفع مرن</h4>
+                    <p>إمكانية الدفع بالفيزا (إيزي لايف)</p>
+                </div>
+                <div class="feature">
+                    <h4>🏪 بيع جملة ومفرق</h4>
+                    <p>أسعار خاصة للجملة والتأسيس</p>
+                </div>
+                <div class="feature">
+                    <h4>⚙️ صيانة متكاملة</h4>
+                    <p>خدمة صيانة دورية ومتابعة</p>
+                </div>
+                <div class="feature">
+                    <h4>🎖️ جودة مضمونة</h4>
+                    <p>أجهزة إنفيرتر موفرة للطاقة</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact">
+            <h3>📍 معلومات التواصل</h3>
+            <p style="margin-bottom: 20px;">رام الله - دير أبو مشعل</p>
+            <div class="contact-info">
+                <a href="tel:0598123913" class="phone">📞 0598-123-913</a>
+                <a href="tel:0568981104" class="phone">📞 0568-981-104</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 1.1rem;">
+                🕒 متاحون على مدار الساعة لخدمتكم<br>
+                🚚 توصيل وتركيب فوري
+            </p>
+        </div>
+    </div>
+
+    <div class="floating-icon" onclick="window.open('https://wa.me/970598123913', '_blank')">
+        💬
+    </div>
+
+    <script>
+        // إضافة تأثيرات تفاعلية
+        document.querySelectorAll('.price-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(-10px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // تأثير التمرير السلس
+        document.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+
+        // إضافة تأثير الظهور التدريجي عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.brand-group').forEach(group => {
+            group.style.opacity = '0';
+            group.style.transform = 'translateY(50px)';
+            group.style.transition = 'all 0.8s ease-out';
+            observer.observe(group);
+        });
+    </script>
+</body>
+</html>
